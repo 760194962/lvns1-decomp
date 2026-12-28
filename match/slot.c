@@ -155,16 +155,25 @@ void save_write(short slot)
     handle_free(&h);
 }
 
+extern int ctx_flags_keep_0,ctx_flags_keep_1,ctx_flags_keep_2,ctx_flags_keep_3,ctx_flags_keep_4,ctx_flags_keep_5,ctx_flags_keep_6,ctx_flags_keep_7,ctx_flags_keep_8,ctx_flags_keep_9,ctx_flags_keep_10,ctx_flags_keep_11,ctx_flags_keep_12,ctx_flags_keep_13,ctx_flags_keep_14,ctx_flags_keep_15,ctx_flags_keep_16,ctx_flags_keep_17,ctx_flags_keep_18,ctx_flags_keep_19,ctx_flags_keep_20;
 // FUNCTION 0x4081D0
 void flags_keep(void)
 {
-    memcpy(&g_state.flags[11], &g_kept.flags[11], 30);
-    memcpy(&g_state.flags[41], &g_kept.flags[41], 10);
-    memcpy(&g_state.flags[51], &g_kept.flags[51], 10);
-    memcpy(&g_state.flags[69], &g_kept.flags[69], 1);
-    memcpy(&g_state.flags[70], &g_kept.flags[70], 1);
-    memcpy(&g_state.flags[85], &g_kept.flags[85], 1);
-    memcpy(&g_state.flags[86], &g_kept.flags[86], 1);
+    BYTE a;
+    int i;
+
+
+    memcpy(g_state.flags + 11, g_kept.flags + 11, 30);
+    a = 0;
+    for (i = 0; i < 10; i++)
+        g_state.flags[41 + i] = g_kept.flags[41 + i];
+    for (i = 0; i < 10; i++)
+        g_state.flags[51 + i] = g_kept.flags[51 + i];
+    g_state.flags[69] = g_kept.flags[69];
+    g_state.flags[70] = g_kept.flags[70];
+    g_state.flags[85] = g_kept.flags[85];
+    g_state.flags[86] = g_kept.flags[86];
+
 }
 
 // FUNCTION 0x40F110

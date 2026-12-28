@@ -1,3 +1,4 @@
+extern int z0,z1,z2,z3,z4,z5,z6,z7,z8,z9,z10,z11,z12,z13,z14,z15,z16,z17,z18,z19,z20,z21,z22,z23;
 /* Runs a menu: draws the items, follows the mouse, returns the choice */
 #include "match.h"
 #include "state.h"
@@ -9,31 +10,53 @@
 // SYMBOL 0x41BB02 g_msg_end
 // SYMBOL 0x41BB08 g_pal_shown
 
-extern WORD g_window_w, g_window_h, g_view_w, g_view_h, g_mouse_x, g_mouse_y, g_input_flags, g_mode, g_msg_end;
-extern BYTE g_pal_shown;
 
-BYTE *script_run(short x, short y, BYTE *text, WORD col, int a, int b, int c);
-void  rect_set(RECT *r, int x0, int y0, int x1, int y1);
-void  rect_copy(RECT *d, RECT *s);
-void  rect_union(RECT *d, RECT *s);
-void  present_all(RECT *r);
-void  pal_dim_in(void);
-void  mouse_move(WORD x, WORD y);
-void  input_clear(void);
-void  rclick_menu(void);
-void  msg_redraw(BYTE *end);
+BYTE *script_run(short x, short y, BYTE *text, short col, short a, int b, int c);
 
 #define SCALE_X(v) ((v) * g_window_w / g_view_w)
 #define SCALE_Y(v) ((v) * g_window_h / g_view_h)
 
+
+extern WORD g_msg_end;
+void  rect_copy(RECT *d, RECT *s);
+extern WORD g_view_w;
+extern WORD g_view_h;
+void  rclick_menu(void);
+void  pal_dim_in(void);
+void  mouse_move(WORD x, WORD y);
+void  present_all(RECT *r);
+extern WORD g_mouse_y;
+void  rect_set(RECT *r, int x0, int y0, int x1, int y1);
+extern WORD g_window_w;
+extern BYTE g_pal_shown;
+void  rect_union(RECT *d, RECT *s);
+extern WORD g_window_h;
+extern WORD g_mouse_x;
+extern WORD g_input_flags;
+extern WORD g_mode;
+void  input_clear(void);
+void  msg_redraw(BYTE *end);
+
+extern int ctx_menu_run_0,ctx_menu_run_1,ctx_menu_run_2,ctx_menu_run_3,ctx_menu_run_4,ctx_menu_run_5,ctx_menu_run_6,ctx_menu_run_7,ctx_menu_run_8,ctx_menu_run_9,ctx_menu_run_10,ctx_menu_run_11,ctx_menu_run_12,ctx_menu_run_13,ctx_menu_run_14,ctx_menu_run_15,ctx_menu_run_16,ctx_menu_run_17,ctx_menu_run_18,ctx_menu_run_19,ctx_menu_run_20,ctx_menu_run_21,ctx_menu_run_22,ctx_menu_run_23,ctx_menu_run_24,ctx_menu_run_25,ctx_menu_run_26;
 // FUNCTION 0x40C470
 short menu_run(BYTE **items, short n, BYTE *enable, short def, short cancel, short game)
 {
+    RECT *r;
+    int k;
+    int unused[1];
+    WORD color;
+    char first;
+    BYTE *p;
+    short cur;
+    short unused2;
+    short x;
+    short i;
+    int m;
+    RECT rc[12];
     short pos[12][2];
-    RECT  rc[12];
-    char  first;
-    short i, cur;
-    WORD  x, y, color, c;
+    short y;
+    short c;
+
 
     first = 1;
     if (n > 12)
@@ -45,13 +68,17 @@ short menu_run(BYTE **items, short n, BYTE *enable, short def, short cancel, sho
                 int m = i;
 
                 rect_set(&g_dirty_rect, 640, 400, 0, 0);
-                c = 4;
-                if (enable[m])
-                    c = i == cur ? 15 : 4;
-                pos[m][0] = g_state.menu_x;
-                pos[m][1] = g_state.menu_y;
-                script_run(g_state.menu_x, pos[m][1], items[m], c, 0, 0, 0);
-                rect_copy(&rc[m], &g_dirty_rect);
+                if (!enable[i])
+                    c = 4;
+                else if (i == cur)
+                    c = 15;
+                else
+                    c = 4;
+                p = items[i];
+                pos[i][0] = *(short *)&g_state.menu_x;
+                pos[i][1] = *(short *)&g_state.menu_y;
+                script_run(g_state.menu_x, g_state.menu_y, items[i], c, 0, 0, 0);
+                rect_copy(rc + i, &g_dirty_rect);
                 g_state.menu_y += 4;
             }
             first = 0;
@@ -74,7 +101,8 @@ short menu_run(BYTE **items, short n, BYTE *enable, short def, short cancel, sho
         def = cur;
         cur = -1;
         for (i = 0; i < n; i++) {
-            if (SCALE_X(rc[i].left) <= g_mouse_x && SCALE_X(rc[i].right) >= g_mouse_x && SCALE_Y(rc[i].top) <= g_mouse_y && SCALE_Y(rc[i].bottom) >= g_mouse_y) {
+            m = i;
+            if (SCALE_X(rc[m].left) <= g_mouse_x && SCALE_X(rc[m].right) >= g_mouse_x && SCALE_Y(rc[m].top) <= g_mouse_y && SCALE_Y(rc[m].bottom) >= g_mouse_y) {
                 cur = i;
                 break;
             }
