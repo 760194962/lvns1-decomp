@@ -10,7 +10,7 @@ address,name,notes
 0x406E60,trans_b,""
 0x408430,font_load,""
 0x408620,pak_load,""
-0x409BA0,msg_icon,""
+0x409BA0,chr_free,""
 0x409D40,fade_out,""
 0x40A1E0,pal_mix,""
 0x40A2E0,pal_mix_nopresent,""

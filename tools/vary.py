@@ -48,6 +48,12 @@ def main():
                     if r[0]>best[0]:best=r
                 if best[0]>=1e9:break
         print('%-22s %-5s combos %d tried %d %s'%(n,'OK' if best[0]>=1e9 else '%.0f%%'%(100*best[0]),len(combos),min(i+16,len(jobs)),best[1]),flush=True)
+        if 0<=best[0]<1e9:      # what is left in the closest version
+            codes={};td=tempfile.mkdtemp()
+            for f in os.listdir(os.path.dirname(a.file)):
+                if f.endswith('.h'):open(td+'/'+f,'w').write(open(os.path.join(os.path.dirname(a.file),f)).read())
+            open(td+'/v.c','w').write(head+first(''.join(bl[:k]))+best[2]);match.run([td+'/v.c'],a.vc,exe,a.flags,quiet=True,codes=codes)
+            code,va=codes[n];print('\n'.join('      '+l for l in list(difflib.unified_diff(match.disasm(exe.rd(va,len(code)),va),match.disasm(code,va),lineterm='',n=1))[2:46]))
         if best[0]>=1e9 or not g: 
             if best[0]>=1e9: bl[k]=best[2]
         elif best[0]<0: print('   does not compile')

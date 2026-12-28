@@ -9,7 +9,7 @@
 // SYMBOL 0x408430 font_load
 // SYMBOL 0x408610 font_free
 // SYMBOL 0x408620 pak_load
-// SYMBOL 0x40F110 sub_40F110
+// SYMBOL 0x40F110 ini_read
 // SYMBOL 0x40B4D0 handle_free
 // SYMBOL 0x418960 g_knj
 // SYMBOL 0x41BA94 g_bg_image
@@ -29,7 +29,7 @@ void    cd_close(void);
 int     font_load(void);
 void    font_free(void);
 HGLOBAL pak_load(char *name, DWORD *size);
-void    sub_40F110(void);
+void    ini_read(void);
 
 // FUNCTION 0x40B260
 int game_init(void)
@@ -44,7 +44,7 @@ int game_init(void)
     if (!g_knj)
         return 0;
     SetTimer(g_hwnd, 1, 60, 0);
-    sub_40F110();
+    ini_read();
     return 1;
 }
 

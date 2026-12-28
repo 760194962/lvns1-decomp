@@ -72,6 +72,13 @@ def load_symbols():
         m = re.match(r"([0-9A-F]{6})_(\w+)\.c", os.path.basename(f))
         if m:
             s[m[2]] = int(m[1], 16)
+    for f in glob.glob(os.path.join(ROOT, "match", "*.c")):     # functions written in any file
+        for a, n in re.findall(r"// FUNCTION (0x[0-9A-F]+)[^\n]*\n[^\n(]*?(\w+)\(", open(f, encoding="utf-8").read()):
+            s.setdefault(n, int(a, 16))
+    f = os.path.join(ROOT, "symbols", "shared-with-lvns3.txt")
+    if os.path.exists(f):
+        for a, n in re.findall(r"^(0x[0-9a-f]+) (\w+)", open(f, encoding="utf-8").read(), re.M):
+            s.setdefault(n, int(a, 16))
     return s
 
 

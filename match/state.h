@@ -4,7 +4,8 @@ typedef struct { BYTE scn, msg; } LogEntry;
 typedef struct {
     BYTE     a0[42];
     BYTE     scn_no;            /* 0x4189AA */
-    BYTE     a43[3];
+    BYTE     a43;
+    WORD     a44;               /* 0x4189AC */
     BYTE     cd_no;             /* 0x4189AE */
     BYTE     se_no;
     BYTE     se_playing;
@@ -13,11 +14,14 @@ typedef struct {
     WORD     se_param;
     BYTE     a54;
     BYTE     bg_no;             /* 0x4189B7 */
-    BYTE     a56[3];
+    BYTE     a56;
+    BYTE     cg_no;             /* 0x4189B9 */
+    BYTE     chr_count;
     BYTE     chr_r, chr_c, chr_l;   /* 0x4189BB */
-    BYTE     a62[8];
+    BYTE     chr_list[8];       /* 0x4189BE: pictures in g_chr_image */
     WORD     sum;               /* 0x4189C6 */
-    BYTE     a72[92];
+    BYTE     flags[90];         /* 0x4189C8 */
+    BYTE     a162[2];
     short    menu_x, menu_y;    /* 0x418A24 */
     BYTE     a168[6];
     WORD     log_count;         /* 0x418A2E */

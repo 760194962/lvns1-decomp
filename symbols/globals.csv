@@ -60,3 +60,8 @@ address,name,notes
 0x41BDC0,g_cd_dev,
 0x41BDC4,g_skip,
 0x41BDCA,g_cd_wait,
+0x41BAF0,g_lock,locked picture buffer
+0x41BDB0,g_lock_bits,pixels of the locked buffer
+0x41BDB8,g_lock_pal,palette entries of the locked buffer
+0x41BAF4,g_mode,1 title / 4 script / 6 credits
+0x41BC90,g_slot,save slot chosen in the menu

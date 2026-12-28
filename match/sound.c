@@ -29,13 +29,13 @@ void se_stop(void);
 // SYMBOL 0x41896C g_wave
 // SYMBOL 0x41BC70 g_wave_hdr
 // SYMBOL 0x40B1B0 mem_unwire
-// SYMBOL 0x409BA0 msg_icon
+// SYMBOL 0x409BA0 chr_free
 // SYMBOL 0x40A690 str_format
 // SYMBOL 0x408620 pak_load
 extern HWAVEOUT g_wave;
 extern WAVEHDR  g_wave_hdr;
 void    mem_unwire(HGLOBAL h);
-void    msg_icon(BYTE n);
+void    chr_free(BYTE n);
 void    str_format(char *out, char *fmt, ...);
 HGLOBAL pak_load(char *name, DWORD *size);
 
@@ -120,7 +120,7 @@ void se_load(BYTE n)
         se_stop();
     if (g_state.se_no != 0xFF)
         se_free();
-    msg_icon(0xFF);
+    chr_free(0xFF);
     g_state.se_no = n;
     str_format(name, "SZ_VD%02d.P16", n);
     g_se_data = pak_load(name, &g_se_size);

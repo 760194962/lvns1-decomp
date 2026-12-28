@@ -2,7 +2,7 @@
 #include "state.h"
 
 // SYMBOL 0x4049F0 se_stop
-// SYMBOL 0x409BA0 msg_icon
+// SYMBOL 0x409BA0 chr_free
 // SYMBOL 0x40B190 mem_wire
 // SYMBOL 0x41BAE4 g_hwnd
 // SYMBOL 0x418980 g_state
@@ -21,7 +21,7 @@ extern WAVEHDR  g_wave_hdr;
 extern WAVEFORMATEX g_wave_fmt;
 
 void  se_stop(void);
-void  msg_icon(BYTE n);
+void  chr_free(BYTE n);
 void *mem_wire(HGLOBAL h);
 
 // FUNCTION 0x404880
@@ -32,7 +32,7 @@ void se_play(WORD loops, WORD param)
     if (g_state.se_playing == 1)
         se_stop();
     if (g_se_on == 1) {
-        msg_icon(0xFF);
+        chr_free(0xFF);
         g_wave_hdr.lpData = (char *)mem_wire(g_se_data) + 0x40;
         g_wave_hdr.dwBufferLength = g_se_size - 0x80;
         g_wave_hdr.dwBytesRecorded = g_se_size - 0x80;
