@@ -32,7 +32,6 @@
 | `glyph_draw` 40BFE0 | 内联汇编已对；前面算 `dst` 的顺序不同，原版直接复用刚存进 `g_lock_bits` 的 eax |
 | `choice` 403FE0 | 第二个循环用另一个变量；前面放 15 个声明时 98%，只差 `script_run` 参数入栈的先后 |
 | `game_continue` 40E600 | 逻辑应该对；原版没有把常量 260 提到循环外，也没用 ebp |
-
 | `game_main` 4026A0 | 逻辑对；原版把 `OpenFile` 的地址缓存在 edi，现在缓存的是 `GetDriveType`；开头 `scn_no = 0xFF` 与 `g_front_buffer` 载入的先后不同 |
 | `window_proc` 407470 | 90%；`WM_DISPLAYCHANGE` 循环的指针应在 ebx、i 在 ebp；`g_size_id` 比较的操作数方向；`g_window_h` 赋值的先后。LVNS3 把局部变量声明在各 `case` 块里，已照做 |
 | `menu_run` 40C470 | 第一个循环开头 `movsx ebx,bp` 应在 `rect_set` 之前，颜色应在 cx，比较应为 `i - cur` |
