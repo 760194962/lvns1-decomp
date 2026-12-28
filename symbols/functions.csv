@@ -28,3 +28,4 @@ address,name,notes
 0x40C470,menu_run,""
 0x40D9B0,lfg_decode,""
 0x40F330,exit,""
+0x40C180,rclick_menu,""

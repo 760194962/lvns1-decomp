@@ -21,9 +21,10 @@ typedef struct {
     BYTE     chr_list[8];       /* 0x4189BE: pictures in g_chr_image */
     WORD     sum;               /* 0x4189C6 */
     BYTE     flags[90];         /* 0x4189C8 */
-    BYTE     a162[2];
-    short    menu_x, menu_y;    /* 0x418A24 */
-    BYTE     a168[6];
+    WORD     text_off;          /* 0x418A22: where the text on screen starts in the scenario */
+    WORD     menu_x, menu_y;    /* 0x418A24 */
+    WORD     col, shadow;       /* 0x418A28 */
+    BYTE     a172[2];
     WORD     log_count;         /* 0x418A2E */
     WORD     a176;
     LogEntry log[2000];         /* 0x418A32 */

@@ -39,7 +39,8 @@ def main():
             if n not in codes:return (-1,j,body)
             if n in good:return (1e9,j,body)
             code,va=codes[n];orig=exe.rd(va,len(code)+8)
-            A=[l.split()[0] if l else '' for l in match.disasm(code,va)];return (sum(u==v for u,v in zip(code,orig))/len(code),j,body)
+            m=lambda c:[re.sub(r'^(j\w+|call) .*',r'\1',l) for l in match.disasm(c,va)]   # jump distances shift with any change
+            return (difflib.SequenceMatcher(None,m(code),m(orig[:len(code)]),False).ratio(),j,body)
         # contexts first on every combination, few at a time
         jobs=[(c,x) for x in range(a.ctx+1) for c in combos][:a.max];best=(-2,None,b)
         with ThreadPoolExecutor(4) as ex:
