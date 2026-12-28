@@ -230,10 +230,16 @@ g_state.menu_y += 30;
 }
 
 // FUNCTION 0x4062A0
-void text_redraw(WORD left, WORD y, BYTE *p, WORD col, WORD shadow)
+void text_redraw(WORD left, WORD top, BYTE *p, WORD col, WORD shadow)
 {
-    WORD c, n; short x, wrapped;
+    WORD c;
+    WORD n;
+    WORD x;
+    WORD wrapped;
+    WORD y;
 
+
+    y = top;
     x = left;
     while ((c = *p++) != '$') {
         if (c < 0x80) {
@@ -264,8 +270,7 @@ void text_redraw(WORD left, WORD y, BYTE *p, WORD col, WORD shadow)
                 }
                 break;
             case 'P':
-                n = *p++;
-                switch (n) {
+                switch (c = *p++) {
                 default:
                     p += 3;
                     break;
@@ -288,20 +293,25 @@ void text_redraw(WORD left, WORD y, BYTE *p, WORD col, WORD shadow)
                 n = *p++ - '0';
                 while (*p >= '0' && *p <= '9')
                     n = n * 10 + *p++ - '0';
-                if (c == 'X')
-                    left = x = n * 8;
+                if (c == 'X') {
+                    n *= 8;
+                    x = n;
+                    left = n;
+                }
                 else
                     y = n;
                 break;
             case 'b':
-                shadow = *p++ - '0';
-                if (shadow > 9)
-                    shadow += 0xD9;
+                n = *p++ - '0';
+                if (n > 9)
+                    n += 0xD9;
+                shadow = n;
                 break;
             case 'f':
-                col = *p++ - '0';
-                if (col > 9)
-                    col += 0xD9;
+                n = *p++ - '0';
+                if (n > 9)
+                    n += 0xD9;
+                col = n;
                 break;
             case 'm':
                 x = 0;
@@ -318,11 +328,13 @@ void text_redraw(WORD left, WORD y, BYTE *p, WORD col, WORD shadow)
         } else {
             c = ((c - 0x80) << 8) + *p++;
             wrapped = 0;
-            if (c == 0x57 || c == 0x58)
-                n = 616;
-            else
-                n = 592;
-            if (x >= n) {
+            if (c != 0x57 && c != 0x58) {
+                if (x >= 592) {
+                    wrapped = 1;
+                    x = left;
+                    y += 30;
+                }
+            } else if (x >= 616) {
                 wrapped = 1;
                 x = left;
                 y += 30;
@@ -330,9 +342,9 @@ void text_redraw(WORD left, WORD y, BYTE *p, WORD col, WORD shadow)
             if (c) {
                 if (c == 0x7FFF)
                     c = 0;
-                glyph_draw(x, y, c, col, shadow);
+                glyph_draw((short)x, y, c, col, shadow);
             }
-            x += 24;
+            x = x + 24;
         }
     }
     InvalidateRect(g_hwnd, 0, 0);
