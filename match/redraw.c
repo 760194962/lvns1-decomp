@@ -238,7 +238,6 @@ void text_redraw(WORD left, WORD top, BYTE *p, WORD col, WORD shadow)
     WORD wrapped;
     WORD y;
 
-
     y = top;
     x = left;
     while ((c = *p++) != '$') {

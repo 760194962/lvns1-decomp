@@ -166,7 +166,10 @@ void game_continue(void)
         while (again) {
             pal_black();
             screen_clear_front(g_front_buffer);
-            g_pal_target[4].r = g_pal_target[4].g = g_pal_target[4].b = 0xFF;
+            /* one of the three has to be a signed char: with three equal constants 260 moves out of the loop */
+            g_pal_target[4].b = 0xFF;
+            g_pal_target[4].g = 0xFF;
+            *(char *)&g_pal_target[4].r = -1;
             g_state.menu_x = 260;
             g_state.menu_y = 120;
             r = menu_run(g_slot_items, 3, g_on_flags, -1, 1, 0);
