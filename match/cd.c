@@ -64,9 +64,13 @@ void cd_open(int quiet)
 // FUNCTION 0x4045B0
 void cd_close(void)
 {
+    short unused2[7];
     MCI_GENERIC_PARMS gp;
+    double unused;
 
-    if (g_cd_state == 4) {
+    if (g_cd_state != 4)
+        return;
+    {
         gp.dwCallback = (DWORD)g_hwnd;
         mciSendCommand(g_cd_dev, MCI_STOP, MCI_NOTIFY, (DWORD)&gp);
         mciSendCommand(g_cd_dev, MCI_CLOSE, MCI_NOTIFY, (DWORD)&gp);

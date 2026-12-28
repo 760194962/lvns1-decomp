@@ -100,19 +100,6 @@ BYTE *parse_2hex(BYTE *s, WORD *out)
     return s;
 }
 
-// FUNCTION 0x40EE70
-void bgm_line_show(WORD n, WORD y)
-{
-    g_bgm_line[9] = n / 10 + 0x4D;
-    g_bgm_line[11] = n % 10 + 0x4D;
-    rect_set(&g_dirty_rect, 240, y, 554, y + 54);
-    rect_copy_buffer(g_front_buffer, g_back_buffer, &g_dirty_rect);
-    script_run(240, y, g_bgm_line, 15, 0, 0, 0);
-    script_run(384, y, g_bgm_title[n], 15, 0, 0, 0);
-    script_run(240, (WORD)(y + 30), g_maker_name[g_bgm_maker[n]], 15, 0, 0, 0);
-    present_all(&g_dirty_rect);
-}
-
 // FUNCTION 0x40C8F0
 BYTE *msg_command(BYTE *p)
 {

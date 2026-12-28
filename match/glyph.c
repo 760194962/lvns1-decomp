@@ -30,15 +30,19 @@ void    wait_since(DWORD t, short n);
 void    present_all(RECT *r);
 void    rect_grow(RECT *r, int x0, int y0, int x1, int y1);
 void    input_clear(void);
+void    glyph_draw(short x0, short y0, short no, WORD col, WORD shadow);
 
 // FUNCTION 0x401990
 void quake(void)
 {
     HGLOBAL h;
-    BYTE   *save;
-    Shift  *p;
-    DWORD   t;
-    int     x, y, off;
+    BYTE *save;
+    Shift *p;
+    DWORD t;
+    int x;
+    int y;
+    int off;
+    int i;
 
     g_lock = mem_lock(g_front_buffer);
     g_lock_bits = g_lock + 0x428;
@@ -55,10 +59,10 @@ void quake(void)
         popad
         popfd
     }
-    for (p = g_quake; p < &g_quake[7]; p++) {
+    for (i = 0, p = g_quake; i < 7; i++, p++) {
         t = tick_now();
-        x = p->x;
-        y = p->y;
+        x = g_quake[i].x;
+        y = g_quake[i].y;
         off = y * 640 + x;
     __asm {
         pushfd
@@ -117,101 +121,6 @@ void quake(void)
     mem_unlock(g_front_buffer);
     mem_unlock(h);
     mem_free(h);
-}
-
-// FUNCTION 0x40BFE0
-void glyph_draw(short x0, short y0, short no, WORD col, WORD shadow)
-{
-    BYTE *src, *dst;
-    int   x, y;
-
-    if (no == 0) {
-        rect_grow(&g_dirty_rect, x0, y0, x0 + 26, y0 + 26);
-        return;
-    }
-    no--;
-    src = mem_lock(g_knj);
-    g_lock = mem_lock(g_front_buffer);
-    g_lock_pal = g_lock + 0x28;
-    src += no * 72;
-    g_lock_bits = g_lock_pal + 0x400;
-    y = y0;
-    x = x0;
-    dst = (g_view_h - y - 1) * g_view_w + g_lock_bits + x;
-    __asm {
-        pushfd
-        pushad
-        cld
-        mov ax, col
-        mov dl, al
-        mov ax, shadow
-        mov dh, al
-        mov edi, dst
-        mov esi, src
-        mov ebx, 3
-    L7:
-        mov ecx, 24
-    L8:
-        lodsb
-        shl al, 1
-        jae L9
-        mov byte ptr [edi - 1278], dh
-        mov byte ptr [edi], dl
-    L9:
-        inc edi
-        shl al, 1
-        jae L10
-        mov byte ptr [edi - 1278], dh
-        mov byte ptr [edi], dl
-    L10:
-        inc edi
-        shl al, 1
-        jae L11
-        mov byte ptr [edi - 1278], dh
-        mov byte ptr [edi], dl
-    L11:
-        inc edi
-        shl al, 1
-        jae L12
-        mov byte ptr [edi - 1278], dh
-        mov byte ptr [edi], dl
-    L12:
-        inc edi
-        shl al, 1
-        jae L13
-        mov byte ptr [edi - 1278], dh
-        mov byte ptr [edi], dl
-    L13:
-        inc edi
-        shl al, 1
-        jae L14
-        mov byte ptr [edi - 1278], dh
-        mov byte ptr [edi], dl
-    L14:
-        inc edi
-        shl al, 1
-        jae L15
-        mov byte ptr [edi - 1278], dh
-        mov byte ptr [edi], dl
-    L15:
-        inc edi
-        shl al, 1
-        jae L16
-        mov byte ptr [edi - 1278], dh
-        mov byte ptr [edi], dl
-    L16:
-        sub edi, 647
-        dec ecx
-        jne L8
-        add edi, 15368
-        dec ebx
-        jne L7
-        popad
-        popfd
-    }
-    rect_grow(&g_dirty_rect, x, y, x + 26, y + 26);
-    mem_unlock(g_front_buffer);
-    mem_unlock(g_knj);
 }
 
 // FUNCTION 0x40D2B0

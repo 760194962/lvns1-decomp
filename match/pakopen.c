@@ -8,42 +8,26 @@
 // SYMBOL 0x41BB00 g_pak_count
 // SYMBOL 0x418940 g_font
 
-extern char    g_pak_name[], g_ini_value[];
 extern char    g_pak_magic[];
+extern char    g_pak_name[], g_ini_value[];
+void    str_format(char *out, char *fmt, ...);
 extern BYTE    g_pak_key[];
 extern WORD    g_pak_count;
-extern HGLOBAL g_font;
-
-void    str_format(char *out, char *fmt, ...);
 void    game_exit(char *msg);
+extern HGLOBAL g_font;
 HGLOBAL mem_alloc(DWORD size, char *tag);
 
-extern int ctx_p0;
-extern int ctx_p1;
-extern int ctx_p2;
-extern int ctx_p3;
-extern int ctx_p4;
-extern int ctx_p5;
-extern int ctx_p6;
-extern int ctx_p7;
-extern int ctx_p8;
-extern int ctx_p9;
-extern int ctx_p10;
-extern int ctx_p11;
-extern int ctx_p12;
-extern int ctx_p13;
-
-extern int ctx_p15;
+extern int ctx_font_load_0,ctx_font_load_1;
 // FUNCTION 0x408430
 int font_load(void)
 {
-    char     msg[80];
-    char     path[256];
+    char msg[80];
+    char path[256];
     OFSTRUCT of;
-    BYTE    *p;
-    HFILE    f;
-    int      size;
-    short    i;
+    BYTE *p;
+    HFILE f;
+    int size;
+    short i;
 
     str_format(path, "%s\\%s", g_ini_value, g_pak_name);
     f = OpenFile(path, &of, OF_READ);

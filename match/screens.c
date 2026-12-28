@@ -70,50 +70,6 @@ void  log_add(BYTE msg);
 void *mem_wire(HGLOBAL h);
 void  mem_unwire(HGLOBAL h);
 
-// FUNCTION 0x403FE0
-BYTE *choice(BYTE *p)
-{
-    BYTE   no[12], flags[12];
-    short  off[12];
-    BYTE  *items[12];
-    BYTE  *scn;
-    short  n, i, j, r;
-    BYTE   text, valid;
-
-    text = *p++;
-    n = *p++;
-    if (n > 12)
-        n = 12;
-    for (i = 0; i < n; i++) {
-        no[i] = *p++;
-        off[i] = (char)*p++;
-    }
-    log_add(text);
-    scn = mem_wire(g_scn_text);
-    script_run(16, 10, scn + *(WORD *)(scn + text * 2 + 2), 15, 0, 1, 1);
-    present_all(&g_dirty_rect);
-    g_state.menu_y += 12;
-    if (g_msg_end) {
-        mem_unwire(g_scn_text);
-        return 0;
-    }
-    for (j = 0; j < n; j++) {
-        items[j] = scn + ((WORD *)scn)[no[j] + 1];
-        flags[j] = 1;
-    }
-    valid = g_save_valid;
-    g_save_valid = 0;
-    g_skip = 0;
-    r = g_state.flags[61] = (BYTE)menu_run(items, n, flags, -1, 0, 1);
-    g_save_valid = valid;
-    mem_unwire(g_scn_text);
-    g_skip = 0;
-    if (g_msg_end)
-        return 0;
-    log_add(no[r]);
-    return p + off[r];
-}
-
 // FUNCTION 0x40ADE0
 BOOL CALLBACK sound_dialog_proc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp)
 {
@@ -144,7 +100,7 @@ BOOL CALLBACK sound_dialog_proc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp)
     return 0;
 }
 
-extern int ctx_credits_0,ctx_credits_1,ctx_credits_2,ctx_credits_3,ctx_credits_4,ctx_credits_5,ctx_credits_6,ctx_credits_7,ctx_credits_8,ctx_credits_9,ctx_credits_10,ctx_credits_11,ctx_credits_12,ctx_credits_13,ctx_credits_14,ctx_credits_15,ctx_credits_16,ctx_credits_17,ctx_credits_18,ctx_credits_19,ctx_credits_20,ctx_credits_21,ctx_credits_22;
+extern int ctx_credits_0,ctx_credits_1,ctx_credits_2,ctx_credits_3,ctx_credits_4,ctx_credits_5,ctx_credits_6,ctx_credits_7,ctx_credits_8,ctx_credits_9,ctx_credits_10,ctx_credits_11,ctx_credits_12,ctx_credits_13;
 // FUNCTION 0x40DF90
 void credits(WORD track)
 {
