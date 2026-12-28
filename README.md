@@ -18,11 +18,11 @@
 | | 函数 | 字节 |
 |---|---|---|
 | 游戏代码合计（约，函数边界自动识别） | 190 | 56,700 |
-| `match/` 里已匹配 | 161 | 48,539 |
+| `match/` 里已匹配 | 164 | 52,720 |
 | 与 To Heart（LVNS3）相同，`lvns3-decomp` 的源码直接匹配 | 22 | 2,778 |
-| 写了但还没对上 | 5 | 5,365 |
+| 写了但还没对上 | 2 | 1,184 |
 
-全部函数都已写出；按字节约 86% 已匹配。「匹配」指机器码相同，并且每个调用目标和全局变量地址都正确。
+全部函数都已写出；按字节约 93% 已匹配。「匹配」指机器码相同，并且每个调用目标和全局变量地址都正确。
 
 ## 用法
 
@@ -33,6 +33,8 @@ python tools/match.py  --vc <MSVC400> --exe SIZUKU.EXE -d save_encode match/save
 python tools/asm.py    --exe SIZUKU.EXE --todo                      # 还没写的函数：地址、大小
 python tools/asm.py    --exe SIZUKU.EXE 408620                      # 带名字的反汇编
 python tools/vary.py   --vc <MSVC400> --exe SIZUKU.EXE match/save.c log_add   # 自动试多种写法
+python tools/hunt.py   --vc <MSVC400> --exe SIZUKU.EXE match/x.c 函数 -t 60 -o best.c   # 只差寄存器时用：每秒试几百种
+python tools/spread.py --vc <MSVC400> --exe SIZUKU.EXE match/x.c 函数 "reg(r'cmp (\w+), 0x24')"   # 统计某处由哪种写法决定
 python tools/shared.py --vc <MSVC400> --exe SIZUKU.EXE --lvns3 <lvns3-decomp> # 核对共用函数
 ```
 
