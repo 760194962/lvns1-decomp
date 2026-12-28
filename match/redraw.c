@@ -232,9 +232,7 @@ g_state.menu_y += 30;
 // FUNCTION 0x4062A0
 void text_redraw(WORD left, WORD y, BYTE *p, WORD col, WORD shadow)
 {
-    WORD x;
-    WORD wrapped;
-    WORD c, n;
+    WORD c, n; short x, wrapped;
 
     x = left;
     while ((c = *p++) != '$') {
@@ -320,13 +318,11 @@ void text_redraw(WORD left, WORD y, BYTE *p, WORD col, WORD shadow)
         } else {
             c = ((c - 0x80) << 8) + *p++;
             wrapped = 0;
-            if (c == 0x57 || c == 0x58) {
-                if (x >= 616) {
-                    wrapped = 1;
-                    x = left;
-                    y += 30;
-                }
-            } else if (x >= 592) {
+            if (c == 0x57 || c == 0x58)
+                n = 616;
+            else
+                n = 592;
+            if (x >= n) {
                 wrapped = 1;
                 x = left;
                 y += 30;

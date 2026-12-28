@@ -120,6 +120,7 @@ int WINAPI WinMain(HINSTANCE inst, HINSTANCE prev, LPSTR cmd, int show)
     return msg.wParam;
 }
 
+extern int ctx_window_proc_0,ctx_window_proc_1,ctx_window_proc_2,ctx_window_proc_3,ctx_window_proc_4,ctx_window_proc_5,ctx_window_proc_6,ctx_window_proc_7,ctx_window_proc_8,ctx_window_proc_9,ctx_window_proc_10,ctx_window_proc_11,ctx_window_proc_12,ctx_window_proc_13,ctx_window_proc_14,ctx_window_proc_15,ctx_window_proc_16,ctx_window_proc_17,ctx_window_proc_18,ctx_window_proc_19,ctx_window_proc_20,ctx_window_proc_21,ctx_window_proc_22,ctx_window_proc_23;
 // FUNCTION 0x407470
 LRESULT CALLBACK window_proc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam)
 {
@@ -135,7 +136,13 @@ LRESULT CALLBACK window_proc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam)
 
     g_hwnd = hwnd;
     switch (msg) {
-    case WM_CREATE:
+    case WM_CREATE: {
+        HDC dc;
+        HLOCAL mem;
+        LOGPALETTE *lp;
+        HMENU menu;
+        int i;
+
         dc = GetDC(hwnd);
         g_bpp = GetDeviceCaps(dc, BITSPIXEL);
         g_fade_steps = g_bpp > 8 ? 15 : 47;
@@ -200,6 +207,7 @@ LRESULT CALLBACK window_proc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam)
         ReleaseDC(g_hwnd, dc);
         InvalidateRect(g_hwnd, NULL, FALSE);
         break;
+    }
     case WM_SIZE:
         g_window_w = LOWORD(lParam);
         g_window_h = HIWORD(lParam);
@@ -222,7 +230,10 @@ LRESULT CALLBACK window_proc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam)
         mem_unlock(g_front_buffer);
         EndPaint(g_hwnd, &ps);
         break;
-    case WM_DISPLAYCHANGE:
+    case WM_DISPLAYCHANGE: {
+        HMENU menu;
+        int   i;
+
         g_frame_h = GetSystemMetrics(SM_CYCAPTION) + GetSystemMetrics(SM_CYMENU);
         g_screen_h = GetSystemMetrics(SM_CYSCREEN);
         g_screen_w = GetSystemMetrics(SM_CXSCREEN);
@@ -235,6 +246,7 @@ LRESULT CALLBACK window_proc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam)
         }
         SendMessage(hwnd, WM_COMMAND, 40002, 0);
         break;
+    }
     case WM_COMMAND:
         switch (LOWORD(wParam)) {
         case 40000:
@@ -244,8 +256,10 @@ LRESULT CALLBACK window_proc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam)
         case 40004:
         case 40005:
         case 40006:
-        case 40007:
-            if (LOWORD(wParam) == g_size_id)
+        case 40007: {
+            int w, h;
+
+            if (g_size_id == LOWORD(wParam))
                 break;
             w = g_sizes[LOWORD(wParam) - 40000].w;
             h = g_sizes[LOWORD(wParam) - 40000].h;
@@ -253,16 +267,17 @@ LRESULT CALLBACK window_proc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam)
                 g_size_id = LOWORD(wParam);
                 rect_set(&rc, 0, 0, w, h);
                 AdjustWindowRect(&rc, g_wnd_style, TRUE);
-                g_window_w = g_view_w;
-                g_window_h = g_view_h;
                 w = rc.right - rc.left;
+                g_window_w = g_view_w;
                 h = rc.bottom - rc.top;
+                g_window_h = g_view_h;
                 MoveWindow(g_hwnd, (g_screen_w - w) / 2, (g_screen_h - h) / 2, w, h, TRUE);
                 InvalidateRect(g_hwnd, NULL, FALSE);
             } else {
                 MessageBox(hwnd, "\202\261\202\314\203T\203C\203Y\202\311\202\315\225\317\215X\202\305\202\253\202\334\202\271\202\361", "\203T\203C\203Y\225\317\215X", MB_ICONHAND);
             }
             break;
+        }
         case 40020:
             music = g_music_on;
             se = g_se_on;
@@ -337,7 +352,7 @@ LRESULT CALLBACK window_proc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam)
         ReleaseDC(g_hwnd, dc);
         break;
     case WM_PALETTECHANGED:
-        if (LOWORD(wParam) != LOWORD(hwnd)) {
+        if (LOWORD(hwnd) != LOWORD(wParam)) {
             dc = GetDC(hwnd);
             SelectPalette(dc, g_hpal, FALSE);
             if (RealizePalette(dc))

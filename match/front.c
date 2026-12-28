@@ -102,8 +102,10 @@ short opening_movie(void)
         return 0;
     screen_clear_front(g_front_buffer);
     for (k = 0; k < 9; k++) {
-        str_format(name, "OP_L%d.LFG", k);
-        pic[k] = pak_load(name, &size);
+        int m = k;
+
+        str_format(name, "OP_L%d.LFG", m);
+        pic[m] = pak_load(name, &size);
     }
     level = 0;
     t = tick_now();

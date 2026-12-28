@@ -33,7 +33,7 @@ short menu_run(BYTE **items, short n, BYTE *enable, short def, short cancel, sho
     RECT  rc[12];
     char  first;
     short i, cur;
-    WORD  x, y, color;
+    WORD  x, y, color, c;
 
     first = 1;
     if (n > 12)
@@ -42,15 +42,16 @@ short menu_run(BYTE **items, short n, BYTE *enable, short def, short cancel, sho
     for (;;) {
         if (first) {
             for (i = 0; i < n; i++) {
+                int m = i;
+
                 rect_set(&g_dirty_rect, 640, 400, 0, 0);
-                if (enable[i])
-                    color = cur == i ? 15 : 4;
-                else
-                    color = 4;
-                pos[i][0] = g_state.menu_x;
-                pos[i][1] = g_state.menu_y;
-                script_run(g_state.menu_x, pos[i][1], items[i], color, 0, 0, 0);
-                rect_copy(&rc[i], &g_dirty_rect);
+                c = 4;
+                if (enable[m])
+                    c = i == cur ? 15 : 4;
+                pos[m][0] = g_state.menu_x;
+                pos[m][1] = g_state.menu_y;
+                script_run(g_state.menu_x, pos[m][1], items[m], c, 0, 0, 0);
+                rect_copy(&rc[m], &g_dirty_rect);
                 g_state.menu_y += 4;
             }
             first = 0;

@@ -18,13 +18,9 @@ void    pal_undim(void), pal_dim(void), wait_confirm(void);
 void    rclick_menu(void);
 
 // FUNCTION 0x406580
-int wait_icon(short x, int y, short glyph, WORD col, WORD shadow, int allow)
+int wait_icon(WORD x, WORD y, short glyph, WORD col, WORD shadow, int allow)
 {
-    HGLOBAL buf[2];
-    HGLOBAL h;
-    WORD    blink;
-    short   timer;
-    int     ret;
+    HGLOBAL buf[2]; HGLOBAL h; WORD blink; short timer; int ret;
 
     ret = 0;
     if (g_skip == 1)

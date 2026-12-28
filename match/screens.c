@@ -144,6 +144,7 @@ BOOL CALLBACK sound_dialog_proc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp)
     return 0;
 }
 
+extern int ctx_credits_0,ctx_credits_1,ctx_credits_2,ctx_credits_3,ctx_credits_4,ctx_credits_5,ctx_credits_6,ctx_credits_7,ctx_credits_8,ctx_credits_9,ctx_credits_10,ctx_credits_11,ctx_credits_12,ctx_credits_13,ctx_credits_14,ctx_credits_15,ctx_credits_16,ctx_credits_17,ctx_credits_18,ctx_credits_19,ctx_credits_20,ctx_credits_21,ctx_credits_22;
 // FUNCTION 0x40DF90
 void credits(WORD track)
 {
@@ -165,8 +166,8 @@ void credits(WORD track)
     screen_clear_front(g_front_buffer);
     buffer_clear(g_back_buffer);
     p = g_credits_text;
+    t = tick_now();
     for (i = 0; i < 14; i++) {
-        t = tick_now();
         bg_load(g_credits_bg[i]);
         buffer_copy(g_front_buffer, g_back_buffer);
         present_all(0);
