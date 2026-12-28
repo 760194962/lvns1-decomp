@@ -22,18 +22,6 @@ typedef struct {
     BYTE key;
 } Save;
 
-// FUNCTION 0x403D00
-void log_add(BYTE msg)
-{
-    if (g_log_count == 0 || g_log[g_log_count - 1].scn != g_scn_no || g_log[g_log_count - 1].msg != msg) {
-        if (g_log_count < 2000) {
-            g_log[g_log_count].scn = g_scn_no;
-            g_log[g_log_count].msg = msg;
-            g_log_count++;
-        }
-    }
-}
-
 // FUNCTION 0x408110
 void save_encode(Save *s)
 {
@@ -77,9 +65,9 @@ int save_decode(Save *s)
 }
 
 // FUNCTION 0x405ED0
-void parse_2digits(BYTE *s, WORD *out)
+BYTE *parse_2digits(BYTE *s, WORD *out)
 {
-    WORD c;
+    WORD c, d;
 
     c = *s++;
     if (c >= '0' && c <= '9')
@@ -92,5 +80,6 @@ void parse_2digits(BYTE *s, WORD *out)
         c -= '0';
     else
         c = 0;
-    *out = c + *out;
+    *out += c;
+    return s;
 }

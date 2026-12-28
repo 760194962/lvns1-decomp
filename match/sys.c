@@ -40,20 +40,6 @@ void game_free(void);
 void input_clear(void);
 int  lfg_decode(char *bits, char *head, void *src, int w, int h, int x, short y, int trans);
 
-// FUNCTION 0x40B1F0
-int mem_free_all(void)
-{
-    short i;
-
-    for (i = 0; i < g_mem_count; i++) {
-        mem_free(g_mem_table[i].h);
-        g_mem_table[i].h = 0;
-        g_mem_table[i].size = 0;
-        memset(g_mem_table[i].tag, ' ', 16);
-    }
-    return 1;
-}
-
 // FUNCTION 0x40B500
 void game_exit(char *msg)
 {
@@ -78,12 +64,11 @@ int pump_messages(void)
             game_exit(0);
             quit = 1;
         } else {
-            
+            quit = 0;
             PeekMessage(&m, 0, 0, 0, PM_REMOVE);
             TranslateMessage(&m);
             DispatchMessage(&m);
             input_poll();
-            quit = 0;
         }
     }
     cd_poll();
@@ -154,11 +139,13 @@ void buffer_copy(HGLOBAL d, HGLOBAL s)
     mem_unlock(s);
 }
 
+extern int ctx_wait_since_key_0,ctx_wait_since_key_1,ctx_wait_since_key_2,ctx_wait_since_key_3,ctx_wait_since_key_4,ctx_wait_since_key_5,ctx_wait_since_key_6;
 // FUNCTION 0x40BDB0
 short wait_since_key(int t, short n)
 {
-    short hit = 0;
+    short hit;
 
+    hit = 0;
     do {
         pump_messages();
         if (g_input_flags & 0x30) {
@@ -188,12 +175,14 @@ void mouse_move(WORD x, WORD y)
 // FUNCTION 0x40D940
 int lfg_draw(HGLOBAL dst, HGLOBAL src, int x, short y)
 {
-    char *s, *d;
+    char *s, *d, *bits, *head;
     int   r;
 
     s = mem_lock(src);
     d = mem_lock(dst);
-    r = lfg_decode(d + 0x428, d + 0x28, s, 640, 400, x, y, 1);
+    bits = d + 0x428;
+    head = d + 0x28;
+    r = lfg_decode(bits, head, s, 640, 400, x, y, 1);
     mem_unlock(dst);
     mem_unlock(src);
     return r;

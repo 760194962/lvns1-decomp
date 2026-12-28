@@ -26,6 +26,7 @@ DWORD tick_now(void);
 void  wait_since(DWORD t, short n);
 void  pal_black(void);
 
+extern int ctx_pal_fade_in_0;
 // FUNCTION 0x40A3D0
 void pal_fade_in(short n)
 {
@@ -39,7 +40,7 @@ void pal_fade_in(short n)
         g_pal_shown = 1;
         return;
     }
-    for (i = 0; g_fade_steps >= i; i++) {
+    for (i = 0; i <= g_fade_steps; i++) {
         t = tick_now();
         pal_mix(i, 0);
         wait_since(t, n);
@@ -89,6 +90,7 @@ void pal_white_in(short n)
     g_pal_shown = 1;
 }
 
+extern int ctx_pal_white_out_0,ctx_pal_white_out_1;
 // FUNCTION 0x40A520
 void pal_white_out(short n)
 {

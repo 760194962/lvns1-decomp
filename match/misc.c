@@ -174,6 +174,7 @@ void rect_grow(RECT *r, int x0, int y0, int x1, int y1)
         r->bottom = y1;
 }
 
+extern int ctx_wait_ticks_0,ctx_wait_ticks_1,ctx_wait_ticks_2,ctx_wait_ticks_3,ctx_wait_ticks_4,ctx_wait_ticks_5,ctx_wait_ticks_6,ctx_wait_ticks_7,ctx_wait_ticks_8,ctx_wait_ticks_9,ctx_wait_ticks_10,ctx_wait_ticks_11,ctx_wait_ticks_12,ctx_wait_ticks_13;
 // FUNCTION 0x40BD10
 void wait_ticks(short n)
 {
